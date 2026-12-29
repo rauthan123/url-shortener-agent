@@ -2,6 +2,21 @@ services:
   shortener:
     build: .
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     environment:
       - APP_ENV=local
+      - ARTIFACT_VIEWER_ENABLED=true
+      - URL_SHORTENER_DB=/data/url_shortener.db
+      - PUBLIC_BASE_URL=http://localhost:8000
+      - RATE_LIMIT_PER_MINUTE=${RATE_LIMIT_PER_MINUTE:-120}
+    volumes:
+      - shortener-data:/data
+      - ./artifacts:/app/artifacts:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  shortener-data:

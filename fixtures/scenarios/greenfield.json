@@ -1,4 +1,14 @@
 {
   "scenario": "greenfield",
-  "requirement": "Build URL shortener with 307 redirect and stats"
+  "requirement": "Build URL shortener with 307 redirect and stats",
+  "acceptance_criteria": [
+    "POST /urls with a valid HTTPS target returns HTTP 201 and a short-URL code.",
+    "GET /r/{code} returns HTTP 307 and redirects to the original target URL.",
+    "After one redirect, GET /urls/{code}/stats reports one click."
+  ],
+  "acceptance_criteria_tests": {
+    "AC-1": ["tests/test_shortener.py::test_reshorten_preserves_click_count"],
+    "AC-2": ["tests/test_shortener.py::test_reshorten_preserves_click_count"],
+    "AC-3": ["tests/test_shortener.py::test_reshorten_preserves_click_count"]
+  }
 }

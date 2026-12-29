@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Browse pipeline artifacts and stage handovers." />
+    <meta name="theme-color" content="#f6f7fb" />
+    <title>Artifacts — Shortly</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <link rel="stylesheet" href="/static/artifacts.css" />
+    <script src="/static/artifacts.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Shortly home">
+          <span class="brand-mark" aria-hidden="true">↗</span>
+          <span>shortly<span class="brand-period">.</span></span>
+        </a>
+        <nav class="topbar-nav" aria-label="Main navigation">
+          <a class="docs-link" href="/">Shortener</a>
+          <a class="docs-link" href="/docs" target="_blank" rel="noreferrer">API docs ↗</a>
+        </nav>
+      </header>
+
+      <main class="artifact-main">
+        <section class="artifact-heading">
+          <div class="section-kicker">PIPELINE OUTPUTS</div>
+          <h1>Artifact explorer</h1>
+          <p>Review scenario results, audit events, and the context passed between stages.</p>
+          <div class="artifact-notice">
+            <strong>Local development view</strong>
+            <span>Audit files can contain requirements, paths, errors, and proposed source changes.</span>
+          </div>
+        </section>
+
+        <section class="artifact-browser" aria-label="Artifact browser">
+          <aside class="artifact-sidebar panel">
+            <div class="artifact-sidebar-heading">
+              <div>
+                <div class="section-kicker">AVAILABLE FILES</div>
+                <h2>Artifacts <span id="artifactCount" class="count-badge">0</span></h2>
+              </div>
+              <button id="refreshArtifacts" class="text-button" type="button" aria-label="Refresh artifacts">↻</button>
+            </div>
+            <label class="artifact-filter-label" for="artifactSearch">Search by name or description</label>
+            <input id="artifactSearch" class="artifact-search" type="search" placeholder="Search artifacts…" />
+            <label class="artifact-filter-label" for="categoryFilter">File group</label>
+            <select id="categoryFilter" class="artifact-select">
+              <option value="">All groups</option>
+            </select>
+            <p id="artifactListStatus" class="artifact-list-status" role="status" aria-live="polite"></p>
+            <div id="artifactList" class="artifact-list"></div>
+          </aside>
+
+          <article class="artifact-detail panel" aria-live="polite">
+            <div id="detailEmpty" class="artifact-empty">
+              <span class="artifact-empty-icon" aria-hidden="true">◇</span>
+              <strong>Select an artifact</strong>
+              <span>Choose a file to read its description and contents.</span>
+            </div>
+            <div id="detailLoading" class="artifact-state" hidden>Loading artifact…</div>
+            <div id="detailError" class="artifact-state artifact-error" role="alert" hidden></div>
+            <div id="detailContent" hidden>
+              <div class="detail-heading">
+                <div>
+                  <div id="detailCategory" class="section-kicker"></div>
+                  <h2 id="detailName"></h2>
+                  <p id="detailPath" class="detail-path"></p>
+                </div>
+                <span id="detailKind" class="kind-badge"></span>
+              </div>
+              <p id="detailDescription" class="detail-description"></p>
+              <div id="detailMeta" class="detail-meta"></div>
+              <div id="artifactContent" class="artifact-content"></div>
+            </div>
+          </article>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <a class="brand footer-brand" href="/">
+          <span class="brand-mark" aria-hidden="true">↗</span>
+          <span>shortly<span class="brand-period">.</span></span>
+        </a>
+        <span>Read-only artifact browser</span>
+        <a href="/">Back to links <span aria-hidden="true">↗</span></a>
+      </footer>
+    </div>
+  </body>
+</html>
