@@ -1,0 +1,4 @@
+{
+  "scenario": "greenfield",
+  "requirement": "Build URL shortener with 307 redirect and stats"
+}

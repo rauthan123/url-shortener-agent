@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Create clean, shareable short links and track their clicks."
+    />
+    <meta name="theme-color" content="#f6f7fb" />
+    <title>Shortly — simpler links</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Shortly home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M9.5 14.5 14.5 9.5M7.25 16.75l-1 1a4.243 4.243 0 0 1-6-6l4-4a4.243 4.243 0 0 1 6 0M16.75 7.25l1-1a4.243 4.243 0 0 1 6 6l-4 4a4.243 4.243 0 0 1-6 0"
+                transform="translate(1 1) scale(.92)"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+          <span>shortly<span class="brand-period">.</span></span>
+        </a>
+        <nav class="topbar-nav" aria-label="Main navigation">
+          <a class="docs-link" href="/docs" target="_blank" rel="noreferrer">
+            API docs
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M5 3h8v8M13 3 6 10M11 9v4H3V5h4" />
+            </svg>
+          </a>
+          <span class="service-indicator"><span></span> All systems ready</span>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="sparkle">✳</span> LINKS, WITHOUT THE LONGLINESS</div>
+            <h1>Shorten the link.<br /><span>Keep the meaning.</span></h1>
+            <p>
+              Make long URLs easy to share. Create a custom link, copy it in a
+              click, and keep an eye on visits.
+            </p>
+            <div class="hero-points">
+              <span><i>✓</i> No account needed</span>
+              <span><i>✓</i> Click tracking included</span>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="orbit-dot dot-one"></div>
+            <div class="orbit-dot dot-two"></div>
+            <div class="link-tile tile-back">
+              <span class="tile-icon">↗</span>
+              <span class="tile-lines"><i></i><i></i></span>
+            </div>
+            <div class="link-tile tile-front">
+              <span class="tile-icon tile-icon-short">↗</span>
+              <span class="tile-lines"><i></i><i></i></span>
+              <span class="tile-check">✓</span>
+            </div>
+            <div class="art-caption">long link <span>→</span> nice &amp; short</div>
+          </div>
+        </section>
+
+        <section class="workspace" aria-label="Shorten a URL">
+          <div class="form-panel panel">
+            <div class="panel-heading">
+              <div>
+                <div class="section-kicker">GET STARTED</div>
+                <h2>Shorten your link</h2>
+                <p>Paste any link and we’ll make it share-ready.</p>
+              </div>
+              <div class="heading-icon" aria-hidden="true">↗</div>
+            </div>
+
+            <form id="shortenForm" novalidate>
+              <label for="targetUrl">Your destination URL</label>
+              <div class="input-wrap url-input-wrap">
+                <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"
+                  />
+                </svg>
+                <input
+                  id="targetUrl"
+                  name="target_url"
+                  type="url"
+                  placeholder="https://example.com/my-very-long-link"
+                  autocomplete="url"
+                  required
+                />
+                <span class="input-hint">HTTPS recommended</span>
+              </div>
+
+              <div class="alias-label-row">
+                <label for="customAlias">Custom ending <span class="optional">OPTIONAL</span></label>
+                <span class="alias-note">Make it memorable</span>
+              </div>
+              <div class="alias-input">
+                <span id="aliasPrefix" class="alias-prefix">your-link/r/</span>
+                <input
+                  id="customAlias"
+                  name="custom_alias"
+                  type="text"
+                  placeholder="summer-sale"
+                  maxlength="48"
+                  aria-describedby="aliasHelp"
+                />
+              </div>
+              <p id="aliasHelp" class="field-help">
+                Use letters, numbers, dashes, or underscores.
+              </p>
+
+              <details class="advanced-options">
+                <summary>
+                  <span class="advanced-summary-icon">⌘</span>
+                  Advanced options
+                  <span class="advanced-explainer">Idempotency key</span>
+                  <span class="chevron" aria-hidden="true">⌄</span>
+                </summary>
+                <div class="advanced-content">
+                  <label for="idempotencyKey">Idempotency key <span class="optional">OPTIONAL</span></label>
+                  <input
+                    id="idempotencyKey"
+                    name="idempotency_key"
+                    type="text"
+                    placeholder="e.g. campaign-june-2026"
+                    maxlength="128"
+                  />
+                  <p class="field-help">
+                    Reuse the same key to safely retry a request without creating
+                    another link.
+                  </p>
+                </div>
+              </details>
+
+              <button id="submitButton" class="primary-button" type="submit">
+                <span>Shorten URL</span>
+                <span class="button-arrow" aria-hidden="true">→</span>
+              </button>
+            </form>
+            <div id="formMessage" class="form-message" role="status" aria-live="polite" hidden></div>
+            <div class="privacy-note">
+              <span aria-hidden="true">◈</span>
+              Your recent links are saved in this browser for quick access.
+            </div>
+          </div>
+
+          <aside class="side-column">
+            <section id="resultCard" class="result-panel panel" aria-live="polite" hidden>
+              <div class="result-heading">
+                <span class="result-check" aria-hidden="true">✓</span>
+                <div>
+                  <div class="section-kicker">LINK CREATED</div>
+                  <h2>Your link is ready</h2>
+                </div>
+              </div>
+              <div class="result-short-url">
+                <a id="resultUrl" href="#" target="_blank" rel="noreferrer"></a>
+                <button id="copyResult" class="icon-button" type="button" aria-label="Copy short link" title="Copy short link">
+                  <svg viewBox="0 0 20 20" aria-hidden="true">
+                    <rect x="7" y="7" width="10" height="10" rx="2" />
+                    <path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+                  </svg>
+                </button>
+              </div>
+              <div class="result-target">
+                <span>POINTS TO</span>
+                <p id="resultTarget"></p>
+              </div>
+              <div class="result-stats">
+                <span class="click-stat"><strong id="resultClicks">0</strong> clicks</span>
+                <button id="refreshResult" class="text-button" type="button">↻ Refresh stats</button>
+              </div>
+              <div id="resultMessage" class="small-message" role="status" aria-live="polite"></div>
+            </section>
+
+            <section class="tip-card">
+              <div class="tip-icon" aria-hidden="true">✦</div>
+              <div>
+                <h3>A little tip</h3>
+                <p>Custom endings make links easier to recognize and remember.</p>
+              </div>
+            </section>
+
+            <div class="feature-strip">
+              <div class="feature-icon" aria-hidden="true">⌁</div>
+              <div>
+                <strong>Simple by design</strong>
+                <span>Short links, useful stats, no clutter.</span>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="history-section">
+          <div class="history-heading">
+            <div>
+              <div class="section-kicker">YOUR WORKSPACE</div>
+              <h2>Recent links <span id="linkCount" class="count-badge">0</span></h2>
+            </div>
+            <button id="clearHistory" class="clear-button" type="button" hidden>
+              Clear history
+            </button>
+          </div>
+          <div id="historyList" class="history-list"></div>
+          <div id="emptyHistory" class="empty-history">
+            <div class="empty-icon" aria-hidden="true">↗</div>
+            <strong>Your links will show up here</strong>
+            <span>Shorten your first URL to get started.</span>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <a class="brand footer-brand" href="/">
+          <span class="brand-mark" aria-hidden="true">↗</span>
+          <span>shortly<span class="brand-period">.</span></span>
+        </a>
+        <span>Good links go places.</span>
+        <a href="/docs">Developer docs <span aria-hidden="true">↗</span></a>
+      </footer>
+    </div>
+  </body>
+</html>
