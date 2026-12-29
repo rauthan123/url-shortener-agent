@@ -1,4 +1,21 @@
 {
   "scenario": "brownfield",
-  "requirement": "Add idempotency keys and release gate to existing API"
+  "requirement": "Add idempotency keys and release gate to existing API",
+  "acceptance_criteria": [
+    "POST /urls with an Idempotency-Key and a valid request returns HTTP 201; repeating the same key and request returns HTTP 201 with the same short-URL code.",
+    "Reusing an Idempotency-Key with a different request payload returns HTTP 409.",
+    "Without explicit release approval, the run ends as halted_for_approval and records a denied decision with the run correlation ID.",
+    "With --approve and all verification checks passing, the run completes and persists the approval decision with approver, reason, timestamp, and correlation ID.",
+    "The test suite, Ruff checks, security checks, and documentation checks must pass before release can complete."
+  ],
+  "acceptance_criteria_tests": {
+    "AC-1": ["tests/test_shortener.py::test_idempotency_replay_and_mismatch"],
+    "AC-2": ["tests/test_shortener.py::test_idempotency_replay_and_mismatch"],
+    "AC-3": ["tests/test_orchestrator.py::test_release_requires_approval_by_default"],
+    "AC-4": [
+      "tests/test_orchestrator.py::test_approval_decision_is_written_to_durable_lineage",
+      "tests/test_orchestrator.py::test_approval_store_persists_actor_reason_and_correlation"
+    ],
+    "AC-5": ["tests/test_orchestrator.py::test_structured_security_and_verification_gates"]
+  }
 }

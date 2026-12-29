@@ -1,5 +1,17 @@
 {
   "scenario": "ambiguous",
   "ambiguous": true,
-  "requirement": "Make links better"
+  "requirement": "Make links better",
+  "acceptance_criteria": [
+    "An underspecified requirement stops with awaiting_clarification before any implementation stage is scheduled.",
+    "A clarified requirement cannot proceed until explicit acceptance criteria and a passing pytest selector are supplied for every criterion."
+  ],
+  "acceptance_criteria_tests": {
+    "AC-1": [
+      "tests/test_orchestrator.py::test_ambiguous_scenario_waits_for_clarification"
+    ],
+    "AC-2": [
+      "tests/test_orchestrator.py::test_clarified_ambiguous_scenario_requires_criteria_and_test_mappings"
+    ]
+  }
 }
